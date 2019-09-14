@@ -1,0 +1,222 @@
+MAIN ::= 
+    "__main__" "(" ")" '"' SENTENCIAS "Retorno" "0" ";" '"'
+
+METODO ::= 
+    "Met" IDENTIFICADOR "(" LISTA_PARAMETROS ")" BLOQUE_SENTENCIAS  
+
+BLOQUE_SENTENCIAS ::= 
+    '"' SENTENCIAS '"'
+    | '"' '"'
+
+SENTENCIAS ::= 
+    DECLARACION_VARIABLE
+    | DECLARANTE_VARIABLE
+    | EXPRESION ";"
+    | PARA_DECLARACION
+    | PARACADA_DECLARACION 
+    | HACER_DECLARACION
+    | MIENTRAS_DECLARACION
+    | SI_DECLARACION
+    | SENTENCIAS SENTENCIAS
+
+DECLARACION_VARIABLE ::=
+    TIPO_DATO DECLARANTE_LISTA ";"
+
+DECLARANTE_VARIABLE ::=
+    IDENTIFICADOR CORCHETES_ARREGLO "=" INICIALIZADOR_VARIABLE 
+    | IDENTIFICADOR "=" INICIALIZADOR_VARIABLE 
+    | IDENTIFICADOR CORCHETES_ARREGLO
+    | IDENTIFICADOR 
+
+EXPRESION ::=
+    EXPRESION_NUMERICA
+    | EXPRESION_RELACIONAL
+    | EXPRESION_LOGICA
+    | TERMINO_CADENA
+    | TERMINO_LITERAL
+    | "NULO"
+    | IDENTIFICADOR
+    | "(" EXPRESION ")"
+    | EXPRESION ( "[" EXPRESION "]" | ( "." | "," ) EXPRESION ) 
+
+PARA_DECLARACION ::=
+    "Para" "(" ( DECLARACION_VARIABLE | DECLARANTE_VARIABLE ";" ) EXPRESION_LOGICA ";" EXPRESION_NUMERICA ")" '"' SENTENCIAS ROMPER_ESTRUCTURA? '"'
+
+PARACADA_DECLARACION ::= 
+    "ParaCada" "(" ( DECLARACION_VARIABLE | DECLARANTE_VARIABLE ) ":" DECLARANTE_VARIABLE ")" '"' SENTENCIAS ROMPER_ESTRUCTURA? '"'
+
+HACER_DECLARACION ::=
+    "Hacer" '"' SENTENCIAS ROMPER_ESTRUCTURA? '"' "Mientras" "(" EXPRESION_LOGICA ")" ";" 
+
+MIENTRAS_DECLARACION ::=
+    "Mientras" "(" EXPRESION_LOGICA ")" '"' SENTENCIAS ROMPER_ESTRUCTURA? '"'
+
+SI_DECLARACION ::=
+    "Si" "(" EXPRESION_LOGICA ")" '"' SENTENCIAS ROMPER_ESTRUCTURA? '"'
+    | "Si" "(" EXPRESION_LOGICA ")" '"' SENTENCIAS ROMPER_ESTRUCTURA? '"' "Sino" '"' SENTENCIAS ROMPER_ESTRUCTURA? '"'
+
+ROMPER_ESTRUCTURA ::=
+    "Retorno" ";" 
+    | "Romper" ";" 
+    | "Continuar" ";"
+
+EXPRESION_NUMERICA ::=
+    "-" LITERAL_NUMERICO
+    | LITERAL_NUMERICO
+    | LITERAL_NUMERICO ( "++" | "--" ) 
+    | ( LITERAL_NUMERICO ( "+" 
+        | "+=" 
+        | "-" 
+        | "-=" 
+        | "*" 
+        | "*=" 
+        | "/" 
+        | "/=" 
+        | "%" 
+        | "%=" ) LITERAL_NUMERICO ) 
+
+EXPRESION_RELACIONAL ::=
+    TERMINO_RELACIONAL ( ">" 
+        | "<" 
+        | ">=" 
+        | "<=" 
+        | "==" 
+        | "!=" ) TERMINO_RELACIONAL
+
+EXPRESION_LOGICA ::=
+    "!" EXPRESION_RELACIONAL 
+    | EXPRESION_RELACIONAL ( "||" | "&&" ) EXPRESION_LOGICA 
+    | EXPRESION_RELACIONAL 
+    | "Verdadero" 
+    | "Falso" 
+
+TERMINO_RELACIONAL ::=
+    EXPRESION_NUMERICA
+    | LITERAL_CADENA
+
+TERMINO_CADENA ::=
+    (LITERAL_CADENA | LITERAL_CARACTER) "," (LITERAL_CADENA | LITERAL_CARACTER)
+
+TERMINO_LITERAL ::=
+    LITERAL_NUMERICO 
+    | LITERAL_CADENA 
+    | LETERAL_CARACTER
+
+LISTA_PARAMETROS ::=
+    PARAMETRO
+    | PARAMETRO "," LISTA_PARAMETROS
+
+PARAMETRO ::=
+    TIPO_DATO IDENTIFICADOR CORCHETES_ARREGLO
+
+DECLARANTE_LISTA ::= 
+    DECLARANTE_VARIABLE 
+    | DECLARANTE_VARIABLE "," DECLARANTE_LISTA
+
+INICIALIZADOR_VARIABLE ::=
+    EXPRESION
+    | CORCHETES_ARREGLO
+
+CORCHETES_ARREGLO ::=
+    "[" "]"
+    | "[" "]" CORCHETES_ARREGLO
+    | "[" DIGITO_DECIMAL"]" CORCHETES_ARREGLO
+    | "[" DIGITO_DECIMAL"]"   
+
+IDENTIFICADOR ::=
+    "a..z,A..Z,$,_" "a..z,A..Z,0..9,$,_"*
+
+TIPO_DATO ::=
+    TIPO_DATO_ESPECIFICO CORCHETES_ARREGLO?
+
+TIPO_DATO_ESPECIFICO ::=
+    "Var"
+    | "Bol" 
+    | "Ent" 
+    | "Dec"
+    | "Cad" 
+    | "Car"
+
+DIGITO_DECIMAL ::=
+    "0..9" 
+    | "0..9" DIGITO_DECIMAL
+
+LITERAL_NUMERICO ::=
+    DIGITO_DECIMAL 
+    | DIGITO_DECIMAL "." DIGITO_DECIMAL
+
+LITERAL_CARACTER ::=
+    "based on the unicode character set" 
+    | "based on the unicode character set" CARACTER
+
+LITERAL_CADENA ::=
+    "'" "'"
+    | "'" CARACTER "'"
+
+GRAMATICAS ESPECIFICAS DE NUESTRO LENGUAJE DE INTEGRACION DE SERVICIOS REST
+IMPRIMIR_CONSOLA ::=
+    "Impr" "(" EXPRESION ")"
+
+ENTRADA_TECLADO ::=
+    "Entr" "(" ")" 
+
+METODO_HTTP ::=
+    "HTTP" "(" ")"
+
+RESPUESTA_HTTP ::=
+    METODO_HTTP "." "Respuesta" "(" ")"
+
+PETICION_HTTP ::=
+    IDENTIFICADOR "." VERBO_HTTP
+
+VERBO_HTTP ::=
+    CONSULTAR
+    | CREAR
+    | ELIMINAR
+    | MODIFICAR
+
+CONSULTAR ::=
+    "Consultar" "(" URL ")" (  | PARAMETROS_HTTP  )
+
+CREAR ::=
+    "Crear" "(" URL ")" "." "Cuerpo" "(" JSON ")" 
+
+ELIMINAR ::= 
+    "Eliminar" "(" URL ")" "." PARAMETROS_HTTP 
+
+MODIFICAR ::=
+    ( "Modificar" | "Parchar" ) "(" URL ")" "." PARAMETROS_HTTP "." "Cuerpo" "(" JSON ")" 
+
+PARAMETROS_HTTP ::=
+    "Parametros" "(" ")" "." (( "Path" "(" TERMINO_LITERAL ")" ) | ( "Query" "(" JSON ")" )) 
+
+JSON ::=
+    "{" ( "}" 
+    | ( JSON_TERMINO "}" ))
+
+JSON_TERMINO ::=
+    LITERAL_CADENA ":" TERMINO_LITERAL
+    | LITERAL_CADENA ":" TERMINO_LITERAL "," JSON_TERMINO
+
+URL ::=
+    LITERAL_CADENA
+    | IDENTIFICADOR
+
+TRAER_CODIGO ::=
+    "TraerCodigo" "(" ")"
+
+TRAER_NOMBRE ::=
+    "TraerNombre" "(" ")"
+
+TRAER_MENSAJE ::=
+    "TraerMensaje" "(" ")"
+
+TRAER_CUERPO ::=
+    "TraerCuerpo" "(" ")" ( | CAMPOS ) 
+
+CAMPOS ::=
+    "Campos" "(" LITERAL_CADENA ( "," LITERAL_CADENA )* ")"
+
+
+
+
