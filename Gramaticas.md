@@ -1,3 +1,7 @@
+ARCHIVO ::= MAIN LISTA_METODO
+
+LISTA_METODO ::= METODO | METODO LISTA_METODO
+
 MAIN ::= 
     "__main__" "(" ")" '"' SENTENCIAS "Retorno" "0" ";" '"'
 
