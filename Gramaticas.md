@@ -66,7 +66,7 @@ ROMPER_ESTRUCTURA ::=
 
 EXPRESION_NUMERICA ::=
     TERMINO_NUMERICO
-    | ( EXPRESION_NUMERICA ( "+" | "-" | "/" | "*" | "%" ) EXPRESION_NUMERICA )
+    | ( TERMINO_NUMERICO( "+" | "-" | "/" | "*" | "%" ) EXPRESION_NUMERICA )
     | "(" EXPRESION_NUMERICA ")"
     
 TERMINO_NUMERICO ::=
