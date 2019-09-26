@@ -65,19 +65,11 @@ ROMPER_ESTRUCTURA ::=
     | "Continuar" ";"
 
 EXPRESION_NUMERICA ::=
-    "-" LITERAL_NUMERICO
-    | LITERAL_NUMERICO
-    | LITERAL_NUMERICO ( "++" | "--" ) 
-    | ( LITERAL_NUMERICO ( "+" 
-        | "+=" 
-        | "-" 
-        | "-=" 
-        | "*" 
-        | "*=" 
-        | "/" 
-        | "/=" 
-        | "%" 
-        | "%=" ) LITERAL_NUMERICO ) 
+    "-" LITERAL_NUMERICO     
+    | LITERAL_NUMERICO 
+    | IDENTIFICADOR ( "++" | "--" ) 
+    | ( EXPRESION_NUMERICA ( "+" | "-" | "/" | "*" | "%" ) EXPRESION_NUMERICA )
+    | "(" EXPRESION_NUMERICA ")"
 
 EXPRESION_RELACIONAL ::=
     TERMINO_RELACIONAL ( ">" 
