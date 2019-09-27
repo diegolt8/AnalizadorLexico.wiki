@@ -76,12 +76,8 @@ TERMINO_NUMERICO ::=
     | IDENTIFICADOR ( "++" | "--" ) 
 
 EXPRESION_RELACIONAL ::=
-    TERMINO_RELACIONAL ( ">" 
-        | "<" 
-        | ">=" 
-        | "<=" 
-        | "==" 
-        | "!=" ) TERMINO_RELACIONAL
+    TERMINO_RELACIONAL
+    | TERMINO_RELACIONAL ( "<" | ">" | "<=" | ">=" | "!=" | "==" ) EXPRESION_RELACIONAL
 
 EXPRESION_LOGICA ::=
     "!" EXPRESION_RELACIONAL 
