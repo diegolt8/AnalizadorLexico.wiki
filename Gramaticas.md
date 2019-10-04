@@ -75,6 +75,24 @@ TERMINO_NUMERICO ::=
     | IDENTIFICADOR
     | IDENTIFICADOR ( "++" | "--" ) 
 
+
+**EXPRESION_NUMERICA ::=**
+    **TERMINO**
+    **| TERMINO ( "+" | "-" ) EXPRESION_NUMERICA**
+
+**TERMINO ::=**
+    **FACTOR**
+    **| FACTOR ( "*" | "/" | "%" ) TERMINO**
+
+**FACTOR ::=**
+    **"-"? LITERAL_NUMERICO**
+    **| "-"? IDENTIFICADOR **
+    **| "(" EXPRESION_NUMERICA ")"**
+
+
+
+
+
 EXPRESION_RELACIONAL ::=
     TERMINO_RELACIONAL
     | TERMINO_RELACIONAL ( "<" | ">" | "<=" | ">=" | "!=" | "==" ) EXPRESION_RELACIONAL
