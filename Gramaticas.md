@@ -168,7 +168,7 @@ VERBO_HTTP ::=
     | MODIFICAR
 
 CONSULTAR ::=
-    "Consultar" "(" URL ")" (  | PARAMETROS_HTTP  )
+    "Consultar" "(" URL ")" (  | "." PARAMETROS_HTTP  )
 
 CREAR ::=
     "Crear" "(" URL ")" "." "Cuerpo" "(" JSON ")" 
