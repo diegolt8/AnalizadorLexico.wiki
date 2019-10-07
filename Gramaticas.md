@@ -65,30 +65,17 @@ ROMPER_ESTRUCTURA ::=
     | "Continuar" ";"
 
 EXPRESION_NUMERICA ::=
-    TERMINO_NUMERICO
-    | ( TERMINO_NUMERICO( "+" | "-" | "/" | "*" | "%" ) EXPRESION_NUMERICA )
-    | "(" EXPRESION_NUMERICA ")"
-    
-TERMINO_NUMERICO ::=
-    "-" LITERAL_NUMERICO     
-    | LITERAL_NUMERICO 
-    | IDENTIFICADOR
-    | IDENTIFICADOR ( "++" | "--" ) 
+    TERMINO
+    | TERMINO ( "+" | "-" ) EXPRESION_NUMERICA
 
+TERMINO ::=
+    FACTOR
+    | FACTOR ( "*" | "/" | "%" ) TERMINO
 
-**EXPRESION_NUMERICA ::=**
-    **TERMINO**
-    **| TERMINO ( "+" | "-" ) EXPRESION_NUMERICA**
-
-**TERMINO ::=**
-    **FACTOR**
-    **| FACTOR ( "*" | "/" | "%" ) TERMINO**
-
-**FACTOR ::=**
-    **"-"? LITERAL_NUMERICO**
-    **| "-"? IDENTIFICADOR **
-    **| "(" EXPRESION_NUMERICA ")"**
-
+FACTOR ::=
+    "-"? LITERAL_NUMERICO
+    | "-"? IDENTIFICADOR ( "++" | "--" )?
+    | "-"? "(" EXPRESION_NUMERICA ")"
 
 
 
@@ -107,6 +94,10 @@ EXPRESION_LOGICA ::=
 TERMINO_RELACIONAL ::=
     EXPRESION_NUMERICA
     | LITERAL_CADENA
+
+
+
+
 
 TERMINO_CADENA ::=
     TERMINO_LITERAL
