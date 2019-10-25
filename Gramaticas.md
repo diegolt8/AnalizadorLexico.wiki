@@ -57,7 +57,7 @@ SI_DECLARACION ::=
     "Si" "(" EXPRESION_LOGICA ")" '"' SENTENCIAS ROMPER_ESTRUCTURA? '"'
     | "Si" "(" EXPRESION_LOGICA ")" '"' SENTENCIAS ROMPER_ESTRUCTURA? '"' "Sino" '"' SENTENCIAS ROMPER_ESTRUCTURA? '"'
 
-ROMPER_ESTRUCTURA ::=
+[Falta/Organizar]ROMPER_ESTRUCTURA ::=
     "Retorno" ";" 
     | "Romper" ";" 
     | "Continuar" ";"
@@ -110,12 +110,6 @@ INICIALIZADOR_VARIABLE ::=
     EXPRESION
     | CORCHETES_ARREGLO
 
-CORCHETES_ARREGLO ::=
-    "[" "]"
-    | "[" "]" CORCHETES_ARREGLO
-    | "[" DIGITO_DECIMAL"]" CORCHETES_ARREGLO
-    | "[" DIGITO_DECIMAL"]"   
-
 IDENTIFICADOR ::=
     "a..z,A..Z,$,_" "a..z,A..Z,0..9,$,_"*
 
@@ -152,7 +146,7 @@ IMPRIMIR_CONSOLA ::=
 ENTRADA_TECLADO ::=
     "Entr" "(" ")" 
 
-METODO_HTTP ::=
+[Falta]METODO_HTTP ::=
     "HTTP" "(" ")"
 
 RESPUESTA_HTTP ::=
@@ -186,7 +180,7 @@ JSON ::=
     "{" ( "}" 
     | ( JSON_TERMINO "}" ))
 
-JSON_TERMINO ::=
+[Organizar]JSON_TERMINO ::=
     LITERAL_CADENA ":" TERMINO_LITERAL
     | LITERAL_CADENA ":" TERMINO_LITERAL "," JSON_TERMINO
 
@@ -194,19 +188,19 @@ URL ::=
     LITERAL_CADENA
     | IDENTIFICADOR
 
-TRAER_CODIGO ::=
+[Falta]TRAER_CODIGO ::=
     "TraerCodigo" "(" ")"
 
-TRAER_NOMBRE ::=
+[Falta]TRAER_NOMBRE ::=
     "TraerNombre" "(" ")"
 
-TRAER_MENSAJE ::=
+[Falta]TRAER_MENSAJE ::=
     "TraerMensaje" "(" ")"
 
-TRAER_CUERPO ::=
+[Falta]TRAER_CUERPO ::=
     "TraerCuerpo" "(" ")" ( | CAMPOS ) 
 
-CAMPOS ::=
+[Falta]CAMPOS ::=
     "Campos" "(" LITERAL_CADENA ( "," LITERAL_CADENA )* ")"
 
 
